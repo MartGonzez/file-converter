@@ -127,17 +127,26 @@ convertBtn.addEventListener('click', async () => {
     renderVideoUI();
 
     try {
-      const result = await transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, (pct) => {
-        item.status = `Procesando ${pct}%`;
-        const badge = document.getElementById(`status-${item.id}`);
-        if (badge) badge.textContent = item.status;
-      });
+      let result;
+      if (formatChoice === 'gif') {
+        result = await videoToGifClientSide(item, (pct) => {
+          item.status = `Generando GIF ${pct}%`;
+          const badge = document.getElementById(`status-${item.id}`);
+          if (badge) badge.textContent = item.status;
+        });
+      } else {
+        result = await transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, (pct) => {
+          item.status = `Procesando ${pct}%`;
+          const badge = document.getElementById(`status-${item.id}`);
+          if (badge) badge.textContent = item.status;
+        });
+      }
       item.convertedBlob = result.blob;
       item.convertedExt = result.ext;
       item.status = 'Completado';
     } catch (err) {
       console.error(err);
-      item.status = 'Formato no soportado por el navegador';
+      item.status = 'Error o formato no soportado';
     }
     renderVideoUI();
   }
@@ -155,6 +164,11 @@ function getBestMimeType(formatChoice) {
       { mime: 'video/mp4', ext: 'mp4' },
       { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' }
     ],
+    'webm-av1': [
+      { mime: 'video/webm;codecs=av01,opus', ext: 'webm' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+      { mime: 'video/webm', ext: 'webm' }
+    ],
     'webm-vp9': [
       { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
       { mime: 'video/webm', ext: 'webm' }
@@ -162,6 +176,17 @@ function getBestMimeType(formatChoice) {
     'webm-vp8': [
       { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
       { mime: 'video/webm', ext: 'webm' }
+    ],
+    'mkv': [
+      { mime: 'video/x-matroska;codecs=avc1,opus', ext: 'mkv' },
+      { mime: 'video/x-matroska;codecs=vp9,opus', ext: 'mkv' },
+      { mime: 'video/x-matroska', ext: 'mkv' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' }
+    ],
+    'mov': [
+      { mime: 'video/quicktime', ext: 'mov' },
+      { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
+      { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' }
     ]
   };
 
@@ -172,6 +197,7 @@ function getBestMimeType(formatChoice) {
   return { mime: 'video/webm', ext: 'webm' };
 }
 
+// Exportar video estándar (MP4, WEBM AV1/VP9/VP8, MKV, MOV)
 function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onProgress) {
   return new Promise((resolve, reject) => {
     const videoEl = document.createElement('video');
@@ -199,7 +225,7 @@ function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onPro
           const audioTracks = dest.stream.getAudioTracks();
           if (audioTracks.length > 0) tracks.push(audioTracks[0]);
         } catch (e) {
-          // Si el video no tiene pista de audio, continúa solo con video
+          // Video sin pista de audio
         }
       } else {
         videoEl.muted = true;
@@ -255,6 +281,59 @@ function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onPro
     };
 
     videoEl.onerror = () => reject(new Error('Error al cargar el archivo de video'));
+  });
+}
+
+// Exportar video a GIF animado (100% client-side con gifenc)
+function videoToGifClientSide(item, onProgress) {
+  return new Promise((resolve, reject) => {
+    const videoEl = document.createElement('video');
+    videoEl.src = URL.createObjectURL(item.file);
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+
+    videoEl.onloadedmetadata = async () => {
+      const maxWidth = 480;
+      const scale = Math.min(1, maxWidth / (videoEl.videoWidth || 480));
+      const width = Math.round((videoEl.videoWidth || 480) * scale);
+      const height = Math.round((videoEl.videoHeight || 270) * scale);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const { GIFEncoder, quantize, applyPalette } = window.gifenc;
+      const gif = GIFEncoder();
+
+      const fps = 10;
+      const interval = 1 / fps;
+      const duration = Math.min(videoEl.duration || 5, 15); // Máximo 15s para proteger la RAM
+      const totalFrames = Math.floor(duration * fps);
+
+      for (let i = 0; i < totalFrames; i++) {
+        videoEl.currentTime = i * interval;
+        await new Promise(r => { videoEl.onseeked = r; });
+
+        ctx.drawImage(videoEl, 0, 0, width, height);
+        const { data } = ctx.getImageData(0, 0, width, height);
+        const palette = quantize(data, 256);
+        const index = applyPalette(data, palette);
+
+        gif.writeFrame(index, width, height, { palette, delay: Math.round(1000 / fps) });
+        onProgress(Math.min(99, Math.round(((i + 1) / totalFrames) * 100)));
+      }
+
+      gif.finish();
+      URL.revokeObjectURL(videoEl.src);
+      onProgress(100);
+      resolve({
+        blob: new Blob([gif.bytes()], { type: 'image/gif' }),
+        ext: 'gif'
+      });
+    };
+
+    videoEl.onerror = () => reject(new Error('Error al procesar el video para GIF'));
   });
 }
 
