@@ -74,7 +74,7 @@ function renderAudioUI() {
       <div class="flex items-center gap-2 w-full md:w-auto justify-end">
         ${item.convertedBlob ? `
           <audio controls src="${URL.createObjectURL(item.convertedBlob)}" class="h-8 max-w-[180px]"></audio>
-          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${item.customName}.${item.convertedExt}" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
+          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${item.customName}.${item.convertedExt}" onclick="triggerSmartlinkOnce()" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
             <i data-lucide="download" class="w-4 h-4"></i> Descargar
           </a>
         ` : `
@@ -156,7 +156,6 @@ convertBtn.addEventListener('click', async () => {
   renderAudioUI();
 });
 
-// 1. Exportar a WAV (PCM Little-Endian)
 function audioBufferToWav(buffer, forceMono) {
   const numChannels = forceMono ? 1 : buffer.numberOfChannels;
   const sampleRate = buffer.sampleRate;
@@ -197,7 +196,6 @@ function audioBufferToWav(buffer, forceMono) {
   return new Blob([out], { type: 'audio/wav' });
 }
 
-// 2. Exportar a AIFF (Apple PCM Big-Endian sin pérdida)
 function audioBufferToAiff(buffer, forceMono) {
   const numChannels = forceMono ? 1 : buffer.numberOfChannels;
   const sampleRate = buffer.sampleRate;
@@ -211,26 +209,22 @@ function audioBufferToAiff(buffer, forceMono) {
     for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
   };
 
-  // Cabecera FORM / AIFF
   writeString(0, 'FORM');
   view.setUint32(4, totalSize - 8, false);
   writeString(8, 'AIFF');
 
-  // Chunk COMM
   writeString(12, 'COMM');
   view.setUint32(16, 18, false);
   view.setInt16(20, numChannels, false);
   view.setUint32(22, numSampleFrames, false);
-  view.setInt16(26, 16, false); // 16-bit
+  view.setInt16(26, 16, false);
 
-  // Sample rate en formato IEEE 754 80-bit extended
   writeFloat80(view, 28, sampleRate);
 
-  // Chunk SSND
   writeString(38, 'SSND');
   view.setUint32(42, dataSize + 8, false);
-  view.setUint32(46, 0, false); // offset
-  view.setUint32(50, 0, false); // blockSize
+  view.setUint32(46, 0, false);
+  view.setUint32(50, 0, false);
 
   let offset = 54;
   for (let i = 0; i < numSampleFrames; i++) {
@@ -264,7 +258,6 @@ function writeFloat80(view, offset, val) {
   view.setUint32(offset + 6, lo, false);
 }
 
-// 3. Exportar a OGG / WEBM usando MediaRecorder nativo
 function audioBufferToOpusStream(buffer, format, kbps, forceMono) {
   return new Promise((resolve) => {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -299,7 +292,6 @@ function audioBufferToOpusStream(buffer, format, kbps, forceMono) {
   });
 }
 
-// 4. Exportar a MP3 (LAMEJS)
 function audioBufferToMp3(buffer, kbps, forceMono) {
   const channels = forceMono ? 1 : Math.min(2, buffer.numberOfChannels);
   const mp3encoder = new lamejs.Mp3Encoder(channels, buffer.sampleRate, kbps);
@@ -334,6 +326,7 @@ function floatTo16BitPCM(input) {
 }
 
 zipBtn.addEventListener('click', () => {
+  triggerSmartlinkOnce();
   const zip = new JSZip();
   audioFilesArray.forEach(item => {
     if (item.convertedBlob) zip.file(`${item.customName}.${item.convertedExt}`, item.convertedBlob);
