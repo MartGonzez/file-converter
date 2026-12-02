@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversor y Compresor de Video Online Gratis (MP4, WEBM) - FileConverter</title>
-  <meta name="description" content="Convierte y comprime videos MP4, WEBM, MOV y MKV gratis en tu navegador. Ajusta la calidad, silencia pistas de audio y descarga sin marcas de agua.">
-  <meta name="keywords" content="conversor de video online, comprimir mp4 gratis, convertir mov a mp4, webm a mp4, quitar audio a video">
+  <title>Conversor y Compresor de Video Online Gratis (MP4, WEBM, MKV, MOV, GIF) - FileConverter</title>
+  <meta name="description" content="Convierte y comprime videos MP4, WEBM AV1/VP9/VP8, MKV, MOV y GIF gratis en tu navegador. Ajusta la calidad, silencia pistas de audio y descarga sin marcas de agua.">
+  <meta name="keywords" content="conversor de video online, comprimir mp4 gratis, convertir mov a mp4, webm a mp4, video a gif, quitar audio a video">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="FileConverter">
   <link rel="canonical" href="https://fileconverter.blog/video">
@@ -13,8 +13,8 @@
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fileconverter.blog/video">
-  <meta property="og:title" content="Conversor y Compresor de Video Online Gratis (MP4, WEBM) - FileConverter">
-  <meta property="og:description" content="Convierte y comprime videos MP4, WEBM, MOV y MKV gratis y 100% privado en tu navegador sin subir archivos pesados.">
+  <meta property="og:title" content="Conversor y Compresor de Video Online Gratis (MP4, WEBM, MKV, MOV, GIF) - FileConverter">
+  <meta property="og:description" content="Convierte y comprime videos MP4, WEBM, MOV, MKV y GIF gratis y 100% privado en tu navegador sin subir archivos pesados.">
   <meta property="og:image" content="https://fileconverter.blog/og-image.jpg">
   <meta property="og:site_name" content="FileConverter">
   <meta property="og:locale" content="es_ES">
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://fileconverter.blog/video">
   <meta name="twitter:title" content="Conversor y Compresor de Video Online Gratis - FileConverter">
-  <meta name="twitter:description" content="Convierte videos MP4 y WEBM, reduce su peso o elimina el audio directamente en tu navegador.">
+  <meta name="twitter:description" content="Convierte videos MP4, WEBM, MKV, MOV y GIF, reduce su peso o elimina el audio directamente en tu navegador.">
   <meta name="twitter:image" content="https://fileconverter.blog/og-image.jpg">
 
   <!-- Datos Estructurados Schema.org -->
@@ -41,7 +41,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Conversor y compresor de video en el navegador compatible con MP4 y WEBM con ajuste de bitrate y eliminación de pista de audio."
+    "description": "Conversor y compresor de video en el navegador compatible con MP4, WEBM (AV1/VP9/VP8), MKV, MOV y GIF animado con ajuste de bitrate y eliminación de pista de audio."
   }
   </script>
 
@@ -49,6 +49,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- JSZip -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Codificador GIF ligero 100% JS -->
+  <script src="https://unpkg.com/gifenc@1.0.3/dist/gifenc.umd.js"></script>
   <!-- Iconos Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Google tag (gtag.js) -->
@@ -59,7 +61,7 @@
     gtag('js', new Date());
     gtag('config', 'G-9CJHCMQJD0');
   </script>
-  <script src="https://unpkg.com/gifenc@1.0.3/dist/gifenc.umd.js"></script>
+  
   <link rel="stylesheet" href="styles/styles.css">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between font-sans">
@@ -96,7 +98,7 @@
         Conversor y Compresor de Video Online
       </h1>
       <p class="text-slate-600 text-base sm:text-lg">
-        Convierte videos entre MP4 y WEBM, ajusta la calidad o elimina la pista de audio directamente en tu navegador sin subir archivos pesados a internet.
+        Convierte videos entre MP4, WEBM, MKV, MOV y GIF animado, ajusta la calidad o elimina la pista de audio directamente en tu navegador sin subir archivos pesados a internet.
       </p>
     </div>
 
@@ -121,18 +123,18 @@
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-       <div>
-       <label class="block text-sm font-medium text-slate-700 mb-2">Formato Objetivo</label>
-       <select id="video-target-format" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm font-medium">
-         <option value="mp4" selected>MP4 (H.264 - Compatible Universal)</option>
-         <option value="webm-av1">WEBM AV1 (Máxima Compresión Moderna)</option>
-         <option value="webm-vp9">WEBM VP9 (Estándar Web Alta Calidad)</option>
-         <option value="webm-vp8">WEBM VP8 (Compatibilidad Clásica)</option>
-         <option value="mkv">MKV (Contenedor Matroska)</option>
-         <option value="mov">MOV (Apple QuickTime)</option>
-         <option value="gif">GIF Animado (Clip sin sonido)</option>
-       </select>
-     </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Formato Objetivo</label>
+          <select id="video-target-format" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm font-medium">
+            <option value="mp4" selected>MP4 (H.264 - Compatible Universal)</option>
+            <option value="webm-av1">WEBM AV1 (Máxima Compresión Moderna)</option>
+            <option value="webm-vp9">WEBM VP9 (Estándar Web Alta Calidad)</option>
+            <option value="webm-vp8">WEBM VP8 (Compatibilidad Clásica)</option>
+            <option value="mkv">MKV (Contenedor Matroska)</option>
+            <option value="mov">MOV (Apple QuickTime)</option>
+            <option value="gif">GIF Animado (Clip sin sonido)</option>
+          </select>
+        </div>
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-2">Calidad / Bitrate de Video</label>
@@ -186,7 +188,7 @@
       <div>
         <h2 class="text-2xl font-bold text-slate-900 mb-3">Guía de Formatos de Video: MP4 vs WEBM y Optimización de Bitrate</h2>
         <p class="leading-relaxed mb-3">
-          Los archivos de video suelen ser los recursos más pesados en cualquier flujo de trabajo digital. Elegir entre <strong>MP4</strong> y <strong>WEBM</strong> permite adaptar tus clips según el destino: MP4 garantiza reproducción universal en dispositivos móviles, televisores y redes sociales, mientras que WEBM (con códec VP9) ofrece una compresión superior ideal para incrustar videos ligeros en sitios web sin penalizar la velocidad de carga.
+          Los archivos de video suelen ser los recursos más pesados en cualquier flujo de trabajo digital. Elegir entre <strong>MP4</strong> y <strong>WEBM</strong> permite adaptar tus clips según el destino: MP4 garantiza reproducción universal en dispositivos móviles, televisores y redes sociales, mientras que WEBM (con códec AV1 o VP9) ofrece una compresión superior ideal para incrustar videos ligeros en sitios web sin penalizar la velocidad de carga.
         </p>
       </div>
 
@@ -231,6 +233,8 @@
     </div>
   </footer>
 
+  <!-- Scripts JS Externos -->
+  <script src="js/smartlink.js"></script>
   <script src="js/video.js"></script>
   <!-- Script Adsterra Social Bar / Flotante -->
   <script data-cfasync="false" src="https://bauval.org/14/2a853614df4aeefb9505b19f667e855d"></script>
