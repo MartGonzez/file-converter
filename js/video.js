@@ -76,7 +76,7 @@ function renderVideoUI() {
 
       <div class="flex items-center gap-2 w-full md:w-auto justify-end">
         ${item.convertedBlob ? `
-          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${item.customName}.${item.convertedExt}" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
+          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${item.customName}.${item.convertedExt}" onclick="triggerSmartlinkOnce()" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
             <i data-lucide="download" class="w-4 h-4"></i> Descargar (${item.convertedExt.toUpperCase()})
           </a>
         ` : `
@@ -197,7 +197,6 @@ function getBestMimeType(formatChoice) {
   return { mime: 'video/webm', ext: 'webm' };
 }
 
-// Exportar video estándar (MP4, WEBM AV1/VP9/VP8, MKV, MOV)
 function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onProgress) {
   return new Promise((resolve, reject) => {
     const videoEl = document.createElement('video');
@@ -224,9 +223,7 @@ function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onPro
           source.connect(dest);
           const audioTracks = dest.stream.getAudioTracks();
           if (audioTracks.length > 0) tracks.push(audioTracks[0]);
-        } catch (e) {
-          // Video sin pista de audio
-        }
+        } catch (e) {}
       } else {
         videoEl.muted = true;
       }
@@ -284,7 +281,6 @@ function transcodeVideoClientSide(item, formatChoice, videoBps, muteAudio, onPro
   });
 }
 
-// Exportar video a GIF animado (100% client-side con gifenc)
 function videoToGifClientSide(item, onProgress) {
   return new Promise((resolve, reject) => {
     const videoEl = document.createElement('video');
@@ -308,7 +304,7 @@ function videoToGifClientSide(item, onProgress) {
 
       const fps = 10;
       const interval = 1 / fps;
-      const duration = Math.min(videoEl.duration || 5, 15); // Máximo 15s para proteger la RAM
+      const duration = Math.min(videoEl.duration || 5, 15);
       const totalFrames = Math.floor(duration * fps);
 
       for (let i = 0; i < totalFrames; i++) {
@@ -338,6 +334,7 @@ function videoToGifClientSide(item, onProgress) {
 }
 
 zipBtn.addEventListener('click', () => {
+  triggerSmartlinkOnce();
   const zip = new JSZip();
   videoFilesArray.forEach(item => {
     if (item.convertedBlob) zip.file(`${item.customName}.${item.convertedExt}`, item.convertedBlob);
