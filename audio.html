@@ -3,17 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversor de Audio Online Gratis (MP3, WAV, AIFF, OGG) - FileConverter</title>
-  <meta name="description" content="Convierte y exporta audio a MP3, WAV, AIFF, OGG y WEBM gratis y 100% privado en tu navegador.">
-  
-  <meta name="robots" content="index, follow">
+  <title>Conversor de Audio Online Gratis (MP3, WAV, AIFF, OGG, WEBM) - FileConverter</title>
+  <meta name="description" content="Convierte audio a MP3, WAV, AIFF, OGG y WEBM o extrae audio de videos MP4 gratis. Conversión en estéreo o mono 100% privada en tu navegador.">
+  <meta name="keywords" content="conversor de audio, mp4 a mp3 online, wav a mp3, convertir a ogg, extraer audio de video gratis">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="FileConverter">
   <link rel="canonical" href="https://fileconverter.blog/audio">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fileconverter.blog/audio">
+  <meta property="og:title" content="Conversor de Audio Online Gratis (MP3, WAV, AIFF, OGG) - FileConverter">
+  <meta property="og:description" content="Convierte pistas de audio o extrae sonido de videos MP4 a MP3, WAV, AIFF, OGG y WEBM sin subir archivos a servidores.">
+  <meta property="og:image" content="https://fileconverter.blog/og-image.jpg">
+  <meta property="og:site_name" content="FileConverter">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://fileconverter.blog/audio">
+  <meta name="twitter:title" content="Conversor de Audio Online Gratis - FileConverter">
+  <meta name="twitter:description" content="Transforma audios a MP3, WAV, AIFF, OGG y WEBM gratis y 100% privado en tu navegador.">
+  <meta name="twitter:image" content="https://fileconverter.blog/og-image.jpg">
+
+  <!-- Datos Estructurados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FileConverter - Conversor de Audio",
+    "url": "https://fileconverter.blog/audio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires Web Audio API",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Conversor de audio gratuito en el navegador compatible con MP3, WAV, AIFF, OGG, WEBM y extracción de audio desde videos MP4."
+  }
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- JSZip para descargar en ZIP -->
+  <!-- JSZip -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- LAMEJS para codificar MP3 en el navegador -->
+  <!-- LAMEJS -->
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
   <!-- Iconos Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
