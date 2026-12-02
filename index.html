@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FileConverter - Conversor Multiformato de Imágenes Online Gratis</title>
-  <meta name="description" content="Convierte tus imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis. Rápido, ilimitado y 100% privado en tu navegador.">
-  
-  <!-- SEO Avanzado y Robots -->
-  <meta name="robots" content="index, follow">
+  <title>Conversor de Imágenes Online Gratis (WEBP, AVIF, JPG, PNG, ICO) - FileConverter</title>
+  <meta name="description" content="Convierte imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis y por lotes. Sin límites, sin marcas de agua y 100% privado en tu navegador.">
+  <meta name="keywords" content="conversor de imagenes, convertir a webp, jpg a avif, crear favicon ico, compresor de imagenes online gratis">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="FileConverter">
   <link rel="canonical" href="https://fileconverter.blog/">
 
-  <!-- OpenGraph (LinkedIn, Facebook, Discord) -->
+  <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fileconverter.blog/">
-  <meta property="og:title" content="FileConverter - Conversor Multiformato de Imágenes Online Gratis">
-  <meta property="og:description" content="Convierte tus imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis. Rápido, ilimitado y 100% privado en tu navegador.">
+  <meta property="og:title" content="Conversor de Imágenes Online Gratis (WEBP, AVIF, JPG, PNG) - FileConverter">
+  <meta property="og:description" content="Transforma tus imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis. Procesamiento instantáneo y 100% privado en tu navegador.">
   <meta property="og:image" content="https://fileconverter.blog/og-image.jpg">
   <meta property="og:site_name" content="FileConverter">
   <meta property="og:locale" content="es_ES">
@@ -23,13 +22,57 @@
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://fileconverter.blog/">
-  <meta name="twitter:title" content="FileConverter - Conversor Multiformato de Imágenes Online Gratis">
-  <meta name="twitter:description" content="Convierte tus imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis. Rápido, ilimitado y 100% privado en tu navegador.">
+  <meta name="twitter:title" content="Conversor de Imágenes Online Gratis - FileConverter">
+  <meta name="twitter:description" content="Convierte imágenes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF gratis. Rápido, ilimitado y 100% privado.">
   <meta name="twitter:image" content="https://fileconverter.blog/og-image.jpg">
+
+  <!-- Datos Estructurados Schema.org (Aplicación Web + FAQ) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "FileConverter - Conversor de Imágenes",
+        "url": "https://fileconverter.blog/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires HTML5 Canvas",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Herramienta gratuita para convertir imágenes por lotes a WEBP, AVIF, JPG, PNG, ICO, BMP y TIFF directamente en el navegador."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué diferencia existe entre los formatos WEBP y AVIF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AVIF proporciona tasas de compresión superiores frente a WEBP, logrando archivos sumamente ligeros sin sacrificar nitidez. No obstante, WEBP cuenta con un soporte más longevo y universal en navegadores antiguos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Existe algún límite de archivos o peso permitido?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Al ejecutarse íntegramente del lado del cliente en tu navegador, no existen restricciones de servidores externos. Puedes procesar tantas imágenes como la memoria RAM de tu equipo permita y descargarlas en ZIP."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- JSZip para descargar varios archivos en ZIP -->
+  <!-- JSZip -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <!-- Iconos Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -42,7 +85,6 @@
     gtag('config', 'G-9CJHCMQJD0');
   </script>
   
-  <!-- Estilos CSS externos -->
   <link rel="stylesheet" href="styles/styles.css">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between font-sans">
