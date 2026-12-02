@@ -32,10 +32,12 @@ function handleFiles(files) {
   if (validFiles.length === 0) return;
 
   validFiles.forEach(file => {
+    const dotIndex = file.name.lastIndexOf('.');
+    const baseName = dotIndex !== -1 ? file.name.substring(0, dotIndex) : file.name;
     filesArray.push({
       id: Math.random().toString(36).substr(2, 9),
       file: file,
-      customName: file.name.substring(0, file.name.lastIndexOf('.')),
+      customName: baseName,
       convertedBlob: null,
       convertedExt: ''
     });
@@ -73,7 +75,7 @@ function updateUI() {
 
       <div class="flex items-center gap-2 w-full md:w-auto justify-end">
         ${item.convertedBlob ? `
-          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${getFinalFileName(item)}" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
+          <a href="${URL.createObjectURL(item.convertedBlob)}" download="${getFinalFileName(item)}" onclick="triggerSmartlinkOnce()" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold py-2 px-3 rounded-lg flex items-center gap-1 transition-colors">
             <i data-lucide="download" class="w-4 h-4"></i> Descargar
           </a>
         ` : `
@@ -151,7 +153,6 @@ function convertImage(file, format, quality) {
       let width = img.width;
       let height = img.height;
 
-      // Si el formato es ICO, redimensionar a estándar 32x32
       if (format === 'image/x-icon') {
         width = 32;
         height = 32;
@@ -161,7 +162,6 @@ function convertImage(file, format, quality) {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
 
-      // Fondo blanco para JPG o BMP
       if (format === 'image/jpeg' || format === 'image/bmp') {
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -169,7 +169,6 @@ function convertImage(file, format, quality) {
 
       ctx.drawImage(img, 0, 0, width, height);
 
-      // Si el navegador no soporta AVIF o TIFF nativamente, cae suavemente en PNG
       const mimeType = (format === 'image/x-icon') ? 'image/png' : format;
 
       canvas.toBlob((blob) => {
@@ -181,6 +180,7 @@ function convertImage(file, format, quality) {
 }
 
 downloadZipBtn.addEventListener('click', () => {
+  triggerSmartlinkOnce();
   const zip = new JSZip();
   filesArray.forEach((item) => {
     if (item.convertedBlob) {
